@@ -1,0 +1,57 @@
+{
+  "name": "instagram-suprsonic",
+  "version": "0.1.1",
+  "description": "Download public Instagram Reels and video posts (MP4 or MP3/M4A), transcribe Reels, and generate SRT/VTT subtitles from Node.js servers. Zero runtime dependencies, no Instagram login, no cookies, no proxies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "instagram-suprsonic": "bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.*js"
+  },
+  "keywords": [
+    "instagram",
+    "instagram-reels",
+    "instagram-downloader",
+    "instagram-video-downloader",
+    "instagram-reels-api",
+    "reel-downloader",
+    "instagram-mp4",
+    "instagram-mp3",
+    "instagram-transcript",
+    "instagram-reel-transcript",
+    "video-ad-breakdown",
+    "instaloader",
+    "video-downloader",
+    "nodejs",
+    "suprsonic"
+  ],
+  "homepage": "https://suprsonic.ai/instagram-reels-downloader?utm_source=instagram-suprsonic&utm_medium=npm",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/instagram-suprsonic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/instagram-suprsonic/issues"
+  },
+  "author": "Suprsonic <support@suprsonic.ai>"
+}
