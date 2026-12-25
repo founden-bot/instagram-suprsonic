@@ -1,0 +1,106 @@
+# Instagram Reels & Video Download API for Node.js
+
+`instagram-suprsonic` downloads public Instagram Reels and video posts from Node.js servers as MP4 or audio-only MP3/M4A, transcribes Reels directly from the URL, and generates SRT/WebVTT subtitles.
+
+Zero runtime dependencies (Node 18+ `fetch`), no Instagram login, no session cookies, no headless browser, and no proxies to maintain.
+
+Prefer no-code in the browser? Bulk-download up to 1,000 public Instagram Reels at [suprsonic.ai/instagram-reels-downloader](https://suprsonic.ai/instagram-reels-downloader?utm_source=instagram-suprsonic&utm_medium=npm), transcribe any public Reel to text/SRT/VTT free at [suprsonic.ai/instagram-transcript](https://suprsonic.ai/instagram-transcript?utm_source=instagram-suprsonic&utm_medium=npm), or tear down Reels ads into structured hooks, scripts, pacing, and scenes at [suprsonic.ai/ad-breakdown](https://suprsonic.ai/ad-breakdown?utm_source=instagram-suprsonic&utm_medium=npm).
+
+```js
+import { downloadReel } from "instagram-suprsonic";
+
+const res = await downloadReel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", {
+  outputDir: "./reels",
+});
+console.log(res.savedPath, res.downloadUrl);
+```
+
+## Install
+
+```bash
+npm install instagram-suprsonic
+export SUPRSONIC_API_KEY=omk_...
+```
+
+A key comes with **25 free credits** once your email is confirmed (no card, enough for 8 Reels): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=instagram-suprsonic&utm_medium=npm).
+
+## Download Reels as MP4 or MP3/M4A
+
+```js
+import { downloadReel, getReelInfo } from "instagram-suprsonic";
+
+// Download MP4 (3 credits; accepts full URL or shortcode)
+const video = await downloadReel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", {
+  quality: "720",
+  format: "mp4",
+  outputDir: "./reels",
+});
+
+// Audio only as MP3 (2 credits)
+const audio = await downloadReel("EXAMPLE_SHORTCODE", {
+  format: "mp3",
+  outputDir: "./audio",
+});
+
+// Metadata only (1 credit)
+const info = await getReelInfo("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/");
+console.log(info.title, info.duration_seconds);
+```
+
+## Transcribe Reels or generate SRT/VTT subtitles directly
+
+Instagram Reels rarely expose caption tracks. Skip downloading the video and running Whisper by passing the Reel URL straight to `transcribeReel` or `generateSubtitles`:
+
+```js
+import { transcribeReel, generateSubtitles } from "instagram-suprsonic";
+
+const transcript = await transcribeReel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/");
+console.log(transcript.text);
+
+const { subtitles } = await generateSubtitles("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", {
+  format: "srt",
+});
+console.log(subtitles);
+```
+
+## CLI
+
+```bash
+# Save MP4 (3 credits)
+npx instagram-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --out ./reels
+
+# Save MP3 audio (2 credits)
+npx instagram-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --audio --out ./audio
+
+# Print transcript (3 credits up to 10 min)
+npx instagram-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --transcribe
+
+# Print SRT subtitles (2 credits up to 10 min)
+npx instagram-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --subtitles srt
+```
+
+## Pricing
+
+| Action | Credits | Notes |
+|---|---|---|
+| Download Reel / video post as MP4 | 3 credits | Any length up to 12 hours |
+| Download audio only as MP3 or M4A | 2 credits | Direct extraction |
+| Fetch metadata (`getReelInfo`) | 1 credit | Title, uploader, duration, thumbnail |
+| Transcribe Reel from URL | 3 credits | First 10 min (+1 cr per extra 2 min), speaker labels & timestamps |
+| Generate SRT / WebVTT subtitles | 2 credits | First 10 min (+1 cr per extra 2 min) |
+| Private, deleted, or failed request | **0 credits** | Failed calls are never billed |
+
+25 credits are free on email confirmation. Non-expiring one-time packs start at **$9 for 500 credits** (~166 Reels) and **$25 for 2,000 credits** (~666 Reels), with no monthly subscription ([see plans and packs](https://suprsonic.ai/plans?utm_source=instagram-suprsonic&utm_medium=npm)).
+
+## Scope
+
+Works on public Instagram Reels and public video posts (and also supports TikTok, YouTube, X, and Facebook URLs). Private accounts, Stories, and deleted posts return an error and cost 0 credits.
+
+Made by [Suprsonic](https://suprsonic.ai/compare/instagram-reels-download-api?utm_source=instagram-suprsonic&utm_medium=npm), MIT licensed, not affiliated with Instagram or Meta.
+
+## More Suprsonic Developer Resources
+
+- **All 28 Unified APIs & Free Key (25 credits, no card):** [suprsonic.ai/apis](https://suprsonic.ai/apis) · [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key)
+- **17 Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
+- **12 Importable n8n Workflows:** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows)
+- **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
