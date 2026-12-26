@@ -104,3 +104,20 @@ Made by [Suprsonic](https://suprsonic.ai/compare/instagram-reels-download-api?ut
 - **17 Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
 - **12 Importable n8n Workflows:** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows)
 - **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
+
+## Run in Docker (`linux/amd64` & `linux/arm64`)
+
+Run from any server, Mac, Linux host, or CI pipeline with zero Node setup or proxies:
+
+```bash
+docker run --rm \
+  -v "$PWD/videos:/videos" \
+  -e SUPRSONIC_API_KEY="omk_your_key" \
+  suprsonicai/instagram-reels-downloader "https://www.instagram.com/reel/Dgp13DsOpLr/" --out /videos
+```
+
+- **Docker Hub:** `suprsonicai/instagram-reels-downloader:latest`
+- **GHCR:** `ghcr.io/founden-bot/instagram-suprsonic:latest`
+- **Browser tool:** [suprsonic.ai/instagram-reels-downloader](https://suprsonic.ai/instagram-reels-downloader?utm_source=dockerhub&utm_medium=instagram_reels_downloader)
+- **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=instagram-reels-downloader)
+- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=instagram-reels-downloader)
