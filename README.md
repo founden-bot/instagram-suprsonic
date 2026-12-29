@@ -1,4 +1,4 @@
-# Instagram Reels & Video Download API for Node.js
+# Instagram Reels Download API for Python and Node.js
 
 `instagram-suprsonic` downloads public Instagram Reels and video posts from Node.js servers as MP4 or audio-only MP3/M4A, transcribes Reels directly from the URL, and generates SRT/WebVTT subtitles.
 
@@ -13,6 +13,28 @@ const res = await downloadReel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE
   outputDir: "./reels",
 });
 console.log(res.savedPath, res.downloadUrl);
+```
+
+## In Python
+
+```python
+import os
+import requests
+
+video = requests.post(
+    "https://suprsonic.ai/v1/video/download",
+    headers={"Authorization": f"Bearer {os.environ['SUPRSONIC_API_KEY']}"},
+    json={"url": "https://www.instagram.com/reel/Dgp13DsOpLr/", "quality": "720"},
+    timeout=180,
+).json()["data"]
+print(video["filename"], video["download_url"])  # the MP4, behind a link that works for an hour
+```
+
+`"format": "mp3"` or `"m4a"` gives the sound alone. [`examples/download.py`](examples/download.py) does the whole job with nothing to
+install: it waits for a long video, saves the file and says why when one is refused.
+
+```bash
+python examples/download.py "https://www.instagram.com/reel/Dgp13DsOpLr/"
 ```
 
 ## Install
