@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { downloadReel, generateSubtitles, getReelInfo, transcribeReel } from "../index.js";
+import { downloadReel, generateSubtitles, getReelInfo, instagramGetUrl, transcribeReel } from "../index.js";
 
 test("downloadReel normalizes shortcodes, polls processing jobs, and saves bytes to disk", async () => {
   const calls = [];
@@ -103,4 +103,30 @@ test("HTTP 402 surfaces the signed payment_url directly in the error message", a
       return true;
     },
   );
+});
+
+test("instagramGetUrl answers in the shape of instagram-url-direct and guesses nothing", async () => {
+  const asked = [];
+  const answer = (data) => async (url, init) => {
+    asked.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ success: true, data: { status: "done", download_url: "https://cdn.example/v.mp4", ...data }, credits_used: 3 }));
+  };
+  const url = "https://www.instagram.com/tv/CdmYaq3LAYo/";
+  const res = await instagramGetUrl(url, {
+    apiKey: "omk_test",
+    fetchImpl: answer({ title: "Video by humorezoeirabr", thumbnail_url: "https://cdn.example/t.jpg" }),
+  });
+  assert.deepEqual(asked, [{ url, quality: "best", format: "mp4" }]);
+  assert.equal(res.results_number, 1);
+  assert.deepEqual(res.url_list, ["https://cdn.example/v.mp4"]);
+  assert.equal(res.post_info.owner_username, "humorezoeirabr");
+  assert.equal(res.post_info.likes, null);
+  assert.deepEqual(Object.keys(res.media_details[0]), ["type", "dimensions", "video_view_count", "url", "thumbnail"]);
+  assert.equal(res.media_details[0].thumbnail, "https://cdn.example/t.jpg");
+
+  const other = await instagramGetUrl(url, { apiKey: "omk_test", fetchImpl: answer({ title: "My holiday" }) });
+  assert.equal(other.post_info.owner_username, null);
+
+  const photo = async () => new Response(JSON.stringify({ success: false, error: { code: "no_video", message: "No video found at this URL." } }), { status: 400 });
+  await assert.rejects(instagramGetUrl(url, { apiKey: "omk_test", fetchImpl: photo }), { code: "no_video" });
 });

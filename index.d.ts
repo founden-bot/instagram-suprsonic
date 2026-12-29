@@ -30,6 +30,7 @@ export interface ReelDownloadResult {
   quality: string;
   format: string;
   title: string | null;
+  thumbnailUrl: string | null;
   jobId: string | null;
   creditsUsed: number;
   savedPath: string | null;
@@ -67,3 +68,25 @@ export declare function downloadReel(urlOrShortcode: string, options?: DownloadR
 export declare function getReelInfo(urlOrShortcode: string, options?: BaseOptions): Promise<Record<string, unknown> & { creditsUsed: number }>;
 export declare function transcribeReel(urlOrShortcode: string, options?: TranscribeReelOptions): Promise<ReelTranscriptResult>;
 export declare function generateSubtitles(urlOrShortcode: string, options?: GenerateSubtitlesOptions): Promise<ReelSubtitlesResult>;
+
+/** The answer of `instagram-url-direct`, field for field. What Suprsonic does not read is null. */
+export interface InstagramUrlResult {
+  results_number: number;
+  url_list: string[];
+  post_info: {
+    owner_username: string | null;
+    owner_fullname: string | null;
+    is_verified: boolean | null;
+    is_private: boolean;
+    likes: number | null;
+    is_ad: boolean | null;
+  };
+  media_details: Array<{
+    type: "video";
+    dimensions: { height: string; width: string } | null;
+    video_view_count: number | null;
+    url: string;
+    thumbnail: string | null;
+  }>;
+}
+export declare function instagramGetUrl(url: string, options?: DownloadReelOptions): Promise<InstagramUrlResult>;

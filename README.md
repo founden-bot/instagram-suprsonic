@@ -63,6 +63,28 @@ const { subtitles } = await generateSubtitles("https://www.instagram.com/reel/EX
 console.log(subtitles);
 ```
 
+## If you use `instagram-url-direct`
+
+```
+Error: Failed instagram request: Request failed with status code 401
+```
+
+On 29 December 2026 `instagram-url-direct` 2.0.7 answered this for the example link in its own README, from a home connection, and
+people have reported the same since October 2025. The same call is in this package, and the answer has the same shape:
+
+```diff
+- import { instagramGetUrl } from "instagram-url-direct";
++ import { instagramGetUrl } from "instagram-suprsonic";
+```
+
+```js
+const { url_list, post_info, media_details } = await instagramGetUrl("https://www.instagram.com/tv/CdmYaq3LAYo/");
+// url_list[0]: the finished MP4, an address that works for an hour
+```
+
+What differs: it needs a key, a video is 3 credits, and only videos come. A post with photos only throws and costs nothing. Likes, view
+counts and dimensions are `null`, because we do not read them for this call.
+
 ## CLI
 
 ```bash
@@ -90,7 +112,7 @@ npx instagram-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --subt
 | Generate SRT / WebVTT subtitles | 2 credits | First 10 min (+1 cr per extra 2 min) |
 | Private, deleted, or failed request | **0 credits** | Failed calls are never billed |
 
-25 credits are free on email confirmation. Non-expiring one-time packs start at **$9 for 500 credits** (~166 Reels) and **$25 for 2,000 credits** (~666 Reels), with no monthly subscription ([see plans and packs](https://suprsonic.ai/plans?utm_source=instagram-suprsonic&utm_medium=npm)).
+25 credits are free on email confirmation. One-time packs, valid for 12 months, start at **$9 for 500 credits** (~166 Reels) and **$25 for 2,000 credits** (~666 Reels), with no monthly subscription ([see plans and packs](https://suprsonic.ai/plans?utm_source=instagram-suprsonic&utm_medium=npm)).
 
 ## Scope
 
@@ -120,7 +142,7 @@ docker run --rm \
 - **GHCR:** `ghcr.io/founden-bot/instagram-suprsonic:latest`
 - **Browser tool:** [suprsonic.ai/instagram-reels-downloader](https://suprsonic.ai/instagram-reels-downloader?utm_source=dockerhub&utm_medium=instagram_reels_downloader)
 - **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=instagram-reels-downloader)
-- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=instagram-reels-downloader)
+- **Pro Annual Pass ($290 for 24,000 credits valid for 12 months):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=instagram-reels-downloader)
 
 ## 1-Click Login, Official MCP OCI Containers & Self-Serve Pricing
 

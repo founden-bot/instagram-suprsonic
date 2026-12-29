@@ -10,7 +10,7 @@ import { basename, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
-export const VERSION = "0.1.4";
+export const VERSION = "0.1.6";
 export const DEFAULT_BASE_URL = "https://suprsonic.ai";
 export const KEY_URL =
   "https://suprsonic.ai/get-api-key?utm_source=instagram-suprsonic&utm_medium=npm";
@@ -152,6 +152,7 @@ export async function downloadReel(urlOrShortcode, options = {}) {
     quality: data.quality ?? quality,
     format: data.format ?? format,
     title: data.title ?? null,
+    thumbnailUrl: data.thumbnail_url ?? null,
     jobId: data.job_id ?? null,
     creditsUsed: payload.credits_used ?? 0,
     savedPath,
@@ -225,5 +226,30 @@ export async function generateSubtitles(urlOrShortcode, options = {}) {
     subtitles: payload.data?.subtitles ?? payload.data?.srt ?? payload.data?.vtt ?? payload.data?.content ?? "",
     language: payload.data?.language ?? null,
     creditsUsed: payload.credits_used ?? 0,
+  };
+}
+
+/**
+ * The call of `instagram-url-direct`, with the answer in the same shape: change the import and the rest of your code stays.
+ * The address in `url_list` is a finished MP4 that works for an hour. What Suprsonic does not read is null, never a guess.
+ * A photo-only, private or deleted post throws and costs nothing.
+ */
+export async function instagramGetUrl(url, options = {}) {
+  const video = await downloadReel(url, { quality: "best", ...options });
+  const owner = /^Video by (\S+)$/.exec(video.title ?? "");
+  return {
+    results_number: 1,
+    url_list: [video.downloadUrl],
+    post_info: {
+      owner_username: owner ? owner[1] : null,
+      owner_fullname: null,
+      is_verified: null,
+      is_private: false,
+      likes: null,
+      is_ad: null,
+    },
+    media_details: [
+      { type: "video", dimensions: null, video_view_count: null, url: video.downloadUrl, thumbnail: video.thumbnailUrl },
+    ],
   };
 }

@@ -1,6 +1,6 @@
 {
   "name": "instagram-suprsonic",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "description": "Download public Instagram Reels and video posts (MP4 or MP3/M4A), transcribe Reels, and generate SRT/VTT subtitles from Node.js servers. Zero runtime dependencies, no Instagram login, no cookies, no proxies.",
   "license": "MIT",
   "type": "module",
@@ -41,6 +41,7 @@
     "instagram-reel-transcript",
     "video-ad-breakdown",
     "instaloader",
+    "instagram-url-direct",
     "video-downloader",
     "nodejs",
     "suprsonic"
